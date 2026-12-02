@@ -33,7 +33,13 @@ int main()
         return 1;
     }
 
-    willMultiplyOverflow(stockprice, stock);
+    
+    if (willMultiplyOverflow(stockprice,stock))
+    {
+        std::cout << "Fehler: Überschreitung Ausgabewert";
+        return 1;
+    }
+    
 
     std::int64_t orderValue(calculateOrderValue(stockprice, stock));
 
