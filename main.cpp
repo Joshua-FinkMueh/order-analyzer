@@ -3,9 +3,22 @@
 #include <cstdlib>
 #include <iostream>
 #include <limits>
+#include <string>
 
 int main()
 {
+    std::cout << "Master Key setzen: ";
+    std::string masterPassword{getPassword()};
+
+    std::cout << "Handel Budget eingeben: ";
+    std::int64_t budget{ getValue() }; // Liest die Zahl ein (und bricht bei Buchstaben sofort ab)
+
+    if (!valueCheck(budget)) // Prüft, ob Budget <= 0 ist
+    {
+        std::cout << "Fehler: Budget muss groesser als 0 sein.\n";
+        return 1;
+    }
+
     std::cout << "Aktienanzahl eingeben: ";
     std::int64_t stock{ getValue() }; // Liest die Zahl ein (und bricht bei Buchstaben sofort ab)
 
@@ -39,21 +52,37 @@ int main()
         std::cout << "Fehler: Überschreitung Ausgabewert";
         return 1;
     }
+
+   
     
+std::int64_t orderValue{ calculateOrderValue(stockprice, stock) };
+ std::int64_t remainingBudget{(budget-orderValue)};
 
-    std::int64_t orderValue(calculateOrderValue(stockprice, stock));
-
-    if (orderLimitCheck(orderValue, maxOrderLimit))
+    if (orderLimitCheck(orderValue, maxOrderLimit) && orderLimitCheck(orderValue, budget))
     {
-        std::cout << "Order kann durchgefüjrt werden\n";
+        std::cout << "Orderlimit und Budget eingehalten.\n";
+        std::cout << "Bitte Masterpasswort zur endgueltigen Freigabe eingeben: ";
+        std::string confirmPassword{ getPassword() };
+
+        if (isMasterPasswordValid(confirmPassword, masterPassword))
+        {
+            std::cout << "Order FREIGEGEBEN -- Auftrag wurde ausgefuehrt.\n"
+            << "Verbleibendes Budget " << remainingBudget <<"€" << '\n';
+        }
+        else
+        {
+            std::cout << "Falsches Masterpasswort -- Order ABGELEHNT.\n";
+        }
+    }
+    else
+    {
+        // Detaillierte Begründung, woran es gescheitert ist:
+        if (!orderLimitCheck(orderValue, maxOrderLimit))
+            std::cout << "Orderlimit ueberschritten, Order abgelehnt.\n";
+
+        if (!orderLimitCheck(orderValue, budget))
+            std::cout << "Budget ueberschritten, Order abgelehnt.\n";
     }
 
-    else 
-    {
-        std::cout << "Orderlimit ueberschritten, Order abgelehnt\n";
-    
-    }
-    
     return 0;
-
 }

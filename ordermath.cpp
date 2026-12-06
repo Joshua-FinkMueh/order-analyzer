@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <iostream>
 #include <limits>
+#include <string>   // für std::string, std::getline
+#include <string_view>
 
 std::int64_t getValue()
 {
@@ -12,7 +14,7 @@ std::int64_t getValue()
     if (!std::cin)
     {
         std::cout << "Fehler: Bitte eine reine Zahl eingeben.\n";
-        std::exit(0);
+        std::exit(EXIT_FAILURE);
     }
 
     return x;
@@ -41,3 +43,25 @@ bool orderLimitCheck(std::int64_t orderValue, std::int64_t maxOrderLimit)
 {
     return orderValue <= maxOrderLimit;
 }
+
+std::string getPassword()
+{
+    std::string password{};
+    std::getline(std::cin >> std::ws, password);
+
+    if (!std::cin || password.empty())
+    {
+        std::cout << "Fehler: Ungueltige oder leere Passworteingabe.\n";
+        std::exit(EXIT_FAILURE);
+    }
+
+    return password;
+}
+
+#include <string_view>
+
+bool isMasterPasswordValid(std::string_view input, std::string_view masterPassword)
+{
+    return input == masterPassword;
+}
+
