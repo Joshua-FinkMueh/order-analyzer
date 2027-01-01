@@ -62,7 +62,7 @@ Run the following command from the project root:
 
 ```bash
 g++ -std=c++20 -Wall -Wextra -pedantic-errors \
-    main.cpp ordermath.cpp -o order
+    -Iinclude src/main.cpp src/ordermath.cpp -o order
 ```
 
 ### Execute
@@ -73,22 +73,28 @@ g++ -std=c++20 -Wall -Wextra -pedantic-errors \
 
 ## Project Structure
 
-The current application uses a multi-file structure:
+The project follows a modular directory structure separating source files, public headers, development configuration, and project documentation.
 
 ```text
 order-analyzer/
-├── README.md
+├── .github/                 # GitHub workflows (planned)
+├── .vscode/
+│   ├── launch.json
+│   └── tasks.json
 ├── docs/
 │   ├── LASTENHEFT.md
 │   └── ROADMAP.md
-├── .vscode/
-├── main.cpp
-├── ordermath.cpp
-├── ordermath.h
-└── .gitignore
+├── include/
+│   └── ordermath.h
+├── src/
+│   ├── main.cpp
+│   └── ordermath.cpp
+├── tests/                   # Automated tests (planned)
+├── .gitignore
+└── README.md
 ```
 
-The project structure and source code organization will evolve as the application becomes more complex.
+The directory structure is designed to support future modular development as the application grows.
 
 ## Long-Term Project Vision
 
