@@ -1,4 +1,3 @@
-
 {
     "version": "2.0.0",
     "tasks": [
@@ -12,8 +11,9 @@
                 "-Wextra",
                 "-pedantic-errors",
                 "-g",
-                "${workspaceFolder}/main.cpp",
-                "${workspaceFolder}/ordermath.cpp",
+                "-I${workspaceFolder}/include",
+                "${workspaceFolder}/src/main.cpp",
+                "${workspaceFolder}/src/ordermath.cpp",
                 "-o",
                 "${workspaceFolder}/order"
             ],
